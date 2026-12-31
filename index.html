@@ -25613,6 +25613,20 @@ html body .db46-panel .db46-effect-grid{flex:1 1 0!important;min-height:0!import
 html body .db46-panel .db46-effect-grid>div{min-width:0!important}
 html body .db46-panel .db46-effect-grid .card{box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){html body .db46-panel{animation:none!important;transition:none!important}}
+/* V46 display refinements: scroll content keeps its intrinsic height. */
+html body .db46-panel .db46-body > :is(section,.menu-group,.config-card,.dobon-profile-section,.dobon-profile-hero,.dobon-customize-section-card,.dobon-rule-section,.mp45-panel){flex:0 0 auto!important;flex-shrink:0!important}
+html body #rules-modal .db46-panel .dobon-rules-scroll{display:flex!important;flex-direction:column!important;gap:8px!important;align-items:stretch!important;justify-content:flex-start!important}
+html body #rules-modal .db46-panel .dobon-rules-scroll>.dobon-rule-section{flex:0 0 auto!important;height:auto!important;min-height:max-content!important;margin:0!important;overflow:visible!important}
+html body #rules-modal .db46-panel .dobon-rules-scroll>.dobon-rule-section.sh30-hide{display:none!important}
+html body #rules-modal .db46-panel .dobon-rule-section > :is(p,div,h3){flex:0 0 auto!important}
+html body .db46-panel select{min-height:36px!important;height:auto!important;line-height:1.35!important;padding:7px 25px 7px 10px!important}
+html body .db46-panel #sh13-difficulty{display:block!important;min-height:36px!important;height:36px!important;max-height:none!important;margin:0!important;line-height:20px!important;padding-top:6px!important;padding-bottom:6px!important}
+html body .db46-panel #config-grid .config-info{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+html body .db46-panel #config-grid .config-card{border:1px solid var(--db46-border)!important;margin:0 0 7px!important}
+html body .db46-panel #config-grid .config-info :is(h3,p){overflow-wrap:normal!important}
+html body #sh-daily-dialog .sh-mission-footer{display:none!important}
+html body .db46-panel .db46-footer #sh15-open{flex:1 1 0%!important;width:100%!important}
+
 }
 </style>
 
@@ -25621,7 +25635,7 @@ html body .db46-panel .db46-effect-grid .card{box-shadow:none!important}
 'use strict';
 const $=id=>document.getElementById(id);
 const configs={
- 'rules-modal':{head:'.dobon-rules-popup-header',body:'.dobon-rules-scroll',close:'#rules-close-x,#rules-close-btn'},
+ 'rules-modal':{head:'.dobon-rules-popup-header',body:'.dobon-rules-scroll',close:'#rules-close-x,#rules-close-btn',fixed:'.sh30-tabs',foot:'#sh15-open'},
  'deck-config-modal':{head:'.guide-header',close:'#config-save-btn',fixed:'.sh30-tabs'},
  'multiplayer-menu':{head:'.dobon-multiplayer-header',close:'#mp-back-btn',title:'Multijoueur'},
  'lobby-waiting-room':{head:'.dobon-multiplayer-header',close:'#waiting-leave-btn',foot:'.dobon-online-bottom-actions'},
